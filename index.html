@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>دیپلوی خودکار پنل HEX</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath d='M8 1L15 4.5L8 8L1 4.5Z' fill='%238FD45E'/%3E%3Cpath d='M1 4.5L8 8V15L1 11.5Z' fill='%234E9A30'/%3E%3Cpath d='M8 8L15 4.5V11.5L8 15Z' fill='%233B7A23'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&family=Nunito:wght@400;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --g1:#5DAE3B; --g2:#6CC24A; --g3:#8FD45E; --g4:#A6E27A; --gd:#3B7A23; --ink:#1E3A14;
+  --paper:#FFFFFF; --tint:#F4F9F0; --tint2:#E7F3DE; --line:#D8E8CE; --muted:#5F7F50; --splash:#FFE600;
+  --font-pixel:'Pixelify Sans','Vazirmatn',system-ui,sans-serif;
+  --font-title:'Press Start 2P','Pixelify Sans','Vazirmatn',monospace;
+  --font-body:'Nunito','Vazirmatn',system-ui,sans-serif;
+  --r:14px;
+  --sh-sm:0 1px 2px rgba(30,58,20,.06), 0 2px 8px rgba(30,58,20,.05);
+  --sh-md:0 2px 6px rgba(30,58,20,.07), 0 12px 28px -12px rgba(30,58,20,.22);
+  --sh-lg:0 4px 12px rgba(30,58,20,.08), 0 24px 48px -20px rgba(30,58,20,.28);
+  --drip:
+    linear-gradient(90deg,#8FD45E 0 8px,#5DAE3B 8px 16px,#79CF55 16px 24px,#6CC24A 24px 32px,#5DAE3B 32px 40px,#8FD45E 40px 48px,#4E9A30 48px 56px,#6CC24A 56px 64px) 0 0 / 64px 10px repeat-x,
+    linear-gradient(90deg,#5DAE3B 0 8px,transparent 8px 16px,#4E9A30 16px 24px,#5DAE3B 24px 32px,transparent 32px 48px,#3B7A23 48px 56px,transparent 56px 64px) 0 10px / 64px 4px repeat-x;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    linear-gradient(180deg,#FFFFFF 0%,#F7FBF3 45%,#FFFFFF 100%),
+    linear-gradient(rgba(93,174,59,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(93,174,59,.05) 1px,transparent 1px);
+  background-size:100% 100%, 28px 28px, 28px 28px;
+  background-attachment:fixed;
+  color:var(--ink); font-family:var(--font-body); min-height:100vh; line-height:1.8; font-size:14.5px;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(760px 380px at 88% -8%, rgba(143,212,94,.20), transparent 65%),
+    radial-gradient(620px 320px at 4% 12%, rgba(108,194,74,.14), transparent 60%);
+}
+.wrap{max-width:830px;margin:0 auto;padding:34px 18px 90px;position:relative;z-index:1}
+
+/* ---------- هدر ---------- */
+header{text-align:center;margin:8px 0 30px;position:relative;animation:fadeUp .5s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.crest{display:inline-grid;place-items:center;width:86px;height:86px;border-radius:22px;
+  background:linear-gradient(145deg,var(--g3),var(--g1));
+  box-shadow:0 10px 24px -8px rgba(59,122,35,.55), inset 0 -4px 0 rgba(0,0,0,.10), inset 0 3px 0 rgba(255,255,255,.35);
+  margin-bottom:14px}
+.mascot-icon{width:46px;height:46px;image-rendering:pixelated;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.brand{font-family:var(--font-title);font-size:18px;letter-spacing:1px;line-height:1.6;margin-top:4px}
+.brand .b1{color:var(--gd);text-shadow:3px 3px 0 rgba(30,58,20,.16)}
+.brand .b2{color:var(--splash);
+  text-shadow:2px 0 0 var(--ink),-2px 0 0 var(--ink),0 2px 0 var(--ink),0 -2px 0 var(--ink),4px 4px 0 rgba(30,58,20,.22)}
+h1{font-family:var(--font-pixel);font-weight:700;font-size:23px;color:var(--ink);margin:12px 0 0;letter-spacing:.2px}
+.splash{position:absolute;top:10px;left:4px;color:var(--gd);background:var(--splash);
+  font-family:var(--font-pixel);font-weight:700;font-size:12.5px;padding:3px 10px;border-radius:999px;
+  transform:rotate(-11deg);box-shadow:0 4px 10px -4px rgba(30,58,20,.4);z-index:2;
+  border:2px solid var(--ink)}
+.drip-line{height:14px;margin:14px auto 0;width:250px;background:var(--drip)}
+
+/* ---------- کارت‌ها ---------- */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-md);
+  padding:24px 22px;margin-bottom:20px;position:relative;overflow:hidden;
+  animation:fadeUp .5s ease both}
+.card:nth-of-type(1){animation-delay:.05s}.card:nth-of-type(2){animation-delay:.1s}
+.card:nth-of-type(3){animation-delay:.15s}.card:nth-of-type(4){animation-delay:.2s}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--g4),var(--g1) 45%,var(--gd));}
+.card h2{font-family:var(--font-pixel);font-weight:700;font-size:16.5px;margin:0 0 14px;
+  display:flex;align-items:center;gap:10px;color:var(--ink)}
+.num{width:27px;height:27px;flex:none;display:grid;place-items:center;font-size:13px;color:#fff;
+  border-radius:9px;background:linear-gradient(145deg,var(--g2),var(--gd));
+  box-shadow:0 3px 8px -2px rgba(59,122,35,.6);font-family:var(--font-pixel);font-weight:700}
+
+label{display:block;font-family:var(--font-pixel);font-weight:600;font-size:13.5px;color:var(--ink);margin:0 0 7px}
+input[type=text],input[type=password],select{
+  width:100%;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:11px;
+  padding:11px 13px;font-family:var(--font-body);font-size:14px;outline:none;
+  transition:border-color .15s, box-shadow .15s; box-shadow:var(--sh-sm)}
+input:focus,select:focus{border-color:var(--g2);box-shadow:0 0 0 4px rgba(108,194,74,.18)}
+input[readonly]{color:#4A6B3C;background:var(--tint)}
+select{appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233B7A23' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 14px center;padding-left:34px;cursor:pointer}
+.row{display:flex;gap:9px;align-items:stretch}
+.row>*{min-width:0}
+.grow{flex:1}
+
+/* ---------- دکمه‌ها ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font-family:var(--font-pixel);font-weight:600;font-size:15px;color:var(--ink);background:#fff;
+  border:1.5px solid var(--line);border-radius:11px;padding:11px 18px;cursor:pointer;
+  box-shadow:var(--sh-sm);transition:transform .12s, box-shadow .15s, background .15s;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--tint);box-shadow:var(--sh-md)}
+.btn:active{transform:translateY(2px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-primary{background:linear-gradient(145deg,var(--g2),var(--gd));color:#fff;border-color:transparent;
+  box-shadow:0 3px 0 var(--gd), 0 10px 22px -10px rgba(59,122,35,.8);text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn-primary:hover{background:linear-gradient(145deg,var(--g3),var(--g1));box-shadow:0 3px 0 var(--gd),0 14px 26px -10px rgba(59,122,35,.9)}
+.btn-primary:active{box-shadow:0 1px 0 var(--gd)}
+.btn-danger{color:#A1271B;border-color:#F0C9C5;background:#fff}
+.btn-danger:hover{background:#FDEDEB}
+.btn-sm{padding:7px 13px;font-size:13px;border-radius:9px}
+.btn-icon{flex:none;width:47px;padding:0;font-size:17px}
+
+/* ---------- باکس توکن ---------- */
+.tokenbox{background:linear-gradient(180deg,var(--tint),#fff);border:1.5px dashed var(--line);
+  border-radius:12px;padding:16px;margin-bottom:16px}
+.tokenbox .lead{font-family:var(--font-pixel);font-weight:700;font-size:15px;color:var(--ink);margin-bottom:11px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.chip{font-family:var(--font-pixel);font-weight:600;font-size:11.5px;color:var(--gd);
+  background:var(--tint2);border:1px solid #CFE6C2;border-radius:999px;padding:3px 11px}
+.rawurl{display:flex;gap:8px;align-items:center;margin-top:11px;background:#fff;
+  border:1.5px solid var(--line);border-radius:10px;padding:5px 8px;direction:ltr}
+.rawurl input{border:none;box-shadow:none;font-family:'Nunito',monospace;font-size:11.5px;color:#4A6B3C;flex:1;padding:2px;background:transparent}
+
+.note{font-size:13px;color:#33512A;background:var(--tint);border:1px solid var(--line);
+  border-radius:11px;padding:10px 13px;margin-top:14px}
+.note.warn{background:#FFF8E1;border-color:#EFD98A;color:#7A5A00}
+.note.ok{background:#EAF6E1;border-color:#BFE0AC;color:#2F661B}
+
+/* ---------- نوار پیشرفت ---------- */
+.xpbar{height:12px;background:#EAF0E4;border-radius:999px;overflow:hidden;margin-bottom:18px;box-shadow:inset 0 1px 2px rgba(30,58,20,.10)}
+.xpbar i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--g4),var(--g1) 60%,var(--gd));
+  background-size:200% 100%;transition:width .4s ease;animation:shine 2.4s linear infinite}
+@keyframes shine{from{background-position:0 0}to{background-position:200% 0}}
+.xplabel{font-family:var(--font-pixel);font-weight:600;font-size:12.5px;color:var(--muted);
+  margin-bottom:7px;display:flex;justify-content:space-between}
+
+/* ---------- مراحل ---------- */
+.steps{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.steps li{display:flex;align-items:center;gap:11px;font-size:13.5px;color:var(--muted);
+  background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:10px 13px;transition:.2s}
+.steps li .ic{width:23px;height:23px;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;
+  border-radius:50%;background:var(--tint);border:1.5px solid var(--line);color:var(--muted);font-family:var(--font-pixel)}
+.steps li.run{border-color:var(--g2);background:#fff;color:var(--ink);box-shadow:0 0 0 4px rgba(108,194,74,.10)}
+.steps li.run .ic{background:var(--splash);border-color:#E6CF00;color:var(--ink)}
+.steps li.done{border-color:#CFE6C2;background:#FAFEF7;color:var(--ink)}
+.steps li.done .ic{background:var(--g1);border-color:var(--gd);color:#fff}
+.steps li.err{border-color:#E9B4AE;background:#FDF2F0;color:#A1271B}
+.steps li.err .ic{background:#C0392B;border-color:#A1271B;color:#fff}
+.spinner{display:inline-block;width:11px;height:11px;border:2px solid rgba(30,58,20,.25);border-top-color:var(--gd);
+  border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- کنسول ---------- */
+.log{margin-top:16px;background:linear-gradient(180deg,#16290E,#0F1D09);border-radius:12px;padding:12px 14px;
+  font-family:'Nunito',ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px;
+  max-height:220px;overflow:auto;direction:ltr;text-align:left;color:#B9E79A;display:none;white-space:pre-wrap;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.log.on{display:block}
+.log .ok{color:#9CE86B}.log .err{color:#FF9E9E}.log .warn{color:#FFE066}.log .muted{color:#7C9B6B}
+
+/* ---------- نتیجه ---------- */
+.result{display:none}
+.result.on{display:block;animation:fadeUp .45s ease both}
+.trophy{display:flex;gap:13px;align-items:center;background:linear-gradient(135deg,#EAF6E1,#FFF);
+  border:1.5px solid #CFE6C2;border-radius:13px;padding:14px 16px;margin-bottom:16px}
+.trophy .emblem{width:44px;height:44px;flex:none;display:grid;place-items:center;font-size:22px;border-radius:12px;
+  background:linear-gradient(145deg,var(--g3),var(--g1));box-shadow:0 6px 14px -6px rgba(59,122,35,.7)}
+.trophy b{font-family:var(--font-pixel);font-weight:700;font-size:16px;color:var(--gd);display:block}
+.trophy small{font-family:var(--font-body);font-size:13px;color:#3C5C31}
+.urlbox{display:flex;gap:9px;align-items:center;background:var(--tint);border:1.5px dashed var(--g2);
+  border-radius:12px;padding:12px;margin:12px 0;direction:ltr}
+.urlbox input{background:transparent;border:none;box-shadow:none;font-family:'Nunito',monospace;
+  font-size:13.5px;color:var(--gd);flex:1;padding:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13px;margin-top:14px}
+.kv .k{color:var(--muted);font-family:var(--font-pixel);font-weight:600}
+.kv .v{direction:ltr;text-align:right;word-break:break-all;color:#33512A}
+.warnbox{font-size:12.5px;color:#A1271B}
+code{background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px;direction:ltr;display:inline-block}
+
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-family:var(--font-pixel);font-weight:600;font-size:14px;color:var(--gd);outline:none}
+details .body{font-size:13px;color:#33512A;margin-top:10px}
+.hidden{display:none!important}
+footer{text-align:center;color:#87A07A;font-size:12px;margin-top:32px;line-height:2}
+@media(max-width:560px){.row{flex-wrap:wrap}.wrap{padding:22px 12px 80px}.splash{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="splash" id="splash">Now with D1!</div>
+    <div class="crest">
+      <svg class="mascot-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true">
+        <path d="M8 1L15 4.5L8 8L1 4.5Z" fill="#C6F0A8"/>
+        <path d="M1 4.5L8 8V15L1 11.5Z" fill="#4E9A30"/>
+        <path d="M8 8L15 4.5V11.5L8 15Z" fill="#3B7A23"/>
+      </svg>
+    </div>
+    <div class="brand"><span class="b1">HEX</span>&nbsp;<span class="b2">PANEL</span></div>
+    <h1>دیپلوی خودکار پنل</h1>
+    <div class="drip-line" aria-hidden="true"></div>
+  </header>
+
+  <!-- قدم ۱ -->
+  <section class="card">
+    <h2><span class="num">1</span> توکن API کلودفلر</h2>
+
+    <div class="tokenbox">
+      <div class="lead">🔑 برای ساخت API روی این لینک کلیک کنید</div>
+      <a id="tokenLink" class="btn btn-primary" target="_blank" rel="noopener">ساخت API Token ↗</a>
+      <div class="chips">
+        <span class="chip">Workers Scripts — Edit</span>
+        <span class="chip">D1 — Edit</span>
+        <span class="chip">Workers KV — Edit</span>
+        <span class="chip">Account Settings — Read</span>
+      </div>
+      <div class="rawurl">
+        <input id="rawUrl" type="text" readonly />
+        <button id="copyTokenUrl" class="btn btn-sm" type="button">کپی لینک</button>
+      </div>
+    </div>
+
+    <label for="apiToken">توکن API را اینجا بچسبانید</label>
+    <div class="row">
+      <input id="apiToken" class="grow" type="password" placeholder="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" autocomplete="off" spellcheck="false" />
+      <button id="togglePass" class="btn btn-icon" type="button" title="نمایش/پنهان">👁</button>
+      <button id="verifyBtn" class="btn btn-primary" type="button">بررسی و ادامه</button>
+    </div>
+
+    <div id="accountWrap" class="hidden" style="margin-top:14px">
+      <label for="accountSel">اکانت کلودفلر</label>
+      <select id="accountSel"></select>
+    </div>
+    <div id="tokenMsg"></div>
+  </section>
+
+  <!-- قدم ۲ -->
+  <section class="card">
+    <h2><span class="num">2</span> نام ورکر و پایگاه داده</h2>
+
+    <div style="margin-bottom:14px">
+      <label for="workerName">نام ورکر</label>
+      <div class="row">
+        <input id="workerName" class="grow" type="text" spellcheck="false" dir="ltr" />
+        <button id="randWorker" class="btn btn-icon" type="button" title="نام تصادفی جدید">🎲</button>
+      </div>
+    </div>
+
+    <div>
+      <label for="d1Name">نام پایگاه داده D1</label>
+      <div class="row">
+        <input id="d1Name" class="grow" type="text" spellcheck="false" dir="ltr" />
+        <button id="randD1" class="btn btn-icon" type="button" title="نام تصادفی جدید">🎲</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- قدم ۳ -->
+  <section class="card">
+    <h2><span class="num">3</span> دیپلوی</h2>
+
+    <div class="xplabel"><span>پیشرفت</span><span id="xpText">۰ از ۷</span></div>
+    <div class="xpbar"><i id="xpFill"></i></div>
+
+    <button id="deployBtn" class="btn btn-primary" type="button" style="width:100%;padding:13px">🚀 شروع دیپلوی</button>
+
+    <ul class="steps" id="steps">
+      <li data-step="code"><span class="ic">•</span><span>آماده‌سازی کد پنل</span></li>
+      <li data-step="d1"><span class="ic">•</span><span>ساخت پایگاه داده D1</span></li>
+      <li data-step="sub"><span class="ic">•</span><span>بررسی زیردامنه workers.dev</span></li>
+      <li data-step="upload"><span class="ic">•</span><span>آپلود ورکر و باندینگ D1</span></li>
+      <li data-step="enable"><span class="ic">•</span><span>فعال‌سازی آدرس عمومی</span></li>
+      <li data-step="health"><span class="ic">•</span><span>بررسی سلامت پنل</span></li>
+      <li data-step="probe"><span class="ic">•</span><span>بررسی عملکرد D1</span></li>
+    </ul>
+
+    <div class="log" id="log"></div>
+  </section>
+
+  <!-- نتیجه -->
+  <section class="card result" id="resultCard">
+    <h2><span class="num">✓</span> پنل آماده است</h2>
+
+    <div class="trophy">
+      <span class="emblem">🏆</span>
+      <span><b>دیپلوی کامل شد!</b><small>پنل روی Cloudflare Workers مستقر گردید</small></span>
+    </div>
+
+    <div class="urlbox">
+      <input id="panelUrl" type="text" readonly />
+      <button id="copyUrl" class="btn btn-sm" type="button">کپی</button>
+    </div>
+
+    <div class="row" style="margin-bottom:6px">
+      <a id="openSetup" class="btn btn-primary" style="flex:1" target="_blank" rel="noopener">صفحه Setup</a>
+      <a id="openPanel" class="btn" style="flex:1" target="_blank" rel="noopener">باز کردن پنل</a>
+    </div>
+
+    <div class="kv">
+      <span class="k">نام ورکر</span><span class="v" id="rWorker">—</span>
+      <span class="k">آدرس پنل</span><span class="v" id="rUrl">—</span>
+      <span class="k">پایگاه داده</span><span class="v" id="rD1">—</span>
+      <span class="k">شناسه D1</span><span class="v" id="rD1Id">—</span>
+      <span class="k">باندینگ</span><span class="v">D1 ✓ · nodejs_compat ✓</span>
+      <span class="k">سلامت</span><span class="v" id="rHealth">—</span>
+    </div>
+
+    <div class="note ok" id="d1ProbeNote">پایگاه داده پاسخ داد.</div>
+
+    <details>
+      <summary>حذف این دیپلوی</summary>
+      <div class="body">
+        <p>با حذف، ورکر و پایگاه داده (و همه کاربران داخل آن) برای همیشه پاک می‌شوند.</p>
+        <div class="row">
+          <button id="delWorker" class="btn btn-danger btn-sm" type="button">حذف ورکر</button>
+          <button id="delD1" class="btn btn-danger btn-sm" type="button">حذف پایگاه داده D1</button>
+        </div>
+        <div class="warnbox" id="delMsg" style="margin-top:8px"></div>
+      </div>
+    </details>
+  </section>
+
+  <footer>HEX Panel · v5.3.0</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var TOKEN_URL = "https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=" +
+    encodeURIComponent('[{"key":"workers_scripts","type":"edit"},{"key":"d1","type":"edit"},' +
+      '{"key":"workers_kv_storage","type":"edit"},{"key":"account_settings","type":"read"},' +
+      '{"key":"account_analytics","type":"read"}]') +
+    "&accountId=*&zoneId=all&name=" + encodeURIComponent("Hex Deployer");
+
+  var el = function (id) { return document.getElementById(id); };
+  var state = { token: "", accountId: "", sub: "", worker: "", d1: "", d1Id: "", url: "" };
+  var STEP_IDS = ["code", "d1", "sub", "upload", "enable", "health", "probe"];
+
+  /* ---------- نام‌های تصادفی ---------- */
+  var ADJ = ["smart","edge","quiet","bright","swift","noble","vivid","solar","lunar","crisp",
+             "rapid","brave","calm","neon","ultra","prime","core","deep","wild","iron","nova","lucid"];
+  var NOUN = ["shield","pixel","orbit","comet","river","canyon","falcon","cipher","beacon","vector",
+              "prism","quantum","ridge","harbor","lantern","meadow","summit","tunnel","vertex","anchor"];
+  var DB = ["data","db","store","vault","node","base","cache","index","cube","bank"];
+
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function num3() { return String(100 + Math.floor(Math.random() * 900)); }
+  function nameWorker() { return pick(ADJ) + "-" + pick(NOUN) + "-" + num3(); }
+  function nameD1() { return pick(DB) + "-" + num3(); }
+
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  var logBox = el("log");
+  function log(msg, kind) {
+    logBox.classList.add("on");
+    var d = new Date();
+    var ts = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + ":" + String(d.getSeconds()).padStart(2, "0");
+    var line = document.createElement("div");
+    if (kind) line.className = kind;
+    line.innerHTML = '<span class="muted">' + ts + "</span> " + esc(msg);
+    logBox.appendChild(line);
+    logBox.scrollTop = logBox.scrollHeight;
+  }
+
+  var doneCount = 0;
+  function xp() {
+    el("xpFill").style.width = Math.round((doneCount / STEP_IDS.length) * 100) + "%";
+    el("xpText").textContent = doneCount + " از " + STEP_IDS.length;
+  }
+  function step(id, status) {
+    var li = document.querySelector('#steps li[data-step="' + id + '"]');
+    if (!li) return;
+    var wasDone = li.classList.contains("done");
+    li.classList.remove("run", "done", "err");
+    if (status) li.classList.add(status);
+    var ic = li.querySelector(".ic");
+    if (status === "run") ic.innerHTML = '<span class="spinner"></span>';
+    else ic.textContent = status === "done" ? "✓" : status === "err" ? "!" : "•";
+    if (status === "done" && !wasDone) doneCount++;
+    if (status === "err" && wasDone) doneCount--;
+    xp();
+  }
+  function resetSteps() { doneCount = 0; STEP_IDS.forEach(function (s) { step(s, null); }); xp(); }
+
+  var CORS_HINT = "ارتباط با سرور برقرار نشد (Failed to fetch). " +
+    "اگر این صفحه روی یک Worker اجرا نمی‌شود (فایل محلی / هاست استاتیک)، مرورگر به‌دلیل محدودیت CORS " +
+    "نمی‌تواند با api.cloudflare.com تماس بگیرد. راه‌حل: فایل hex-deployer.worker.js را به‌صورت Worker دیپلوی کنید.";
+
+  async function api(path, body) {
+    var res;
+    try {
+      res = await fetch(path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body || {}),
+      });
+    } catch (e) {
+      throw new Error(CORS_HINT);
+    }
+    var data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || ("HTTP " + res.status));
+    return data;
+  }
+
+  /* ---------- مقداردهی ---------- */
+  el("tokenLink").href = TOKEN_URL;
+  el("rawUrl").value = TOKEN_URL;
+  el("workerName").value = nameWorker();
+  el("d1Name").value = nameD1();
+
+  var SPLASHES = ["Now with D1!", "First world!", "Deploying with style!", "Worker, not Pages!", "Creeper-free zone!"];
+  el("splash").textContent = SPLASHES[Math.floor(Math.random() * SPLASHES.length)];
+
+  el("copyTokenUrl").onclick = function () {
+    var i = el("rawUrl"); i.select(); i.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(i.value).then(function () {
+      el("copyTokenUrl").textContent = "کپی شد ✓";
+      setTimeout(function () { el("copyTokenUrl").textContent = "کپی لینک"; }, 1600);
+    });
+  };
+  el("randWorker").onclick = function () { el("workerName").value = nameWorker(); };
+  el("randD1").onclick = function () { el("d1Name").value = nameD1(); };
+  el("togglePass").onclick = function () {
+    var i = el("apiToken");
+    i.type = i.type === "password" ? "text" : "password";
+  };
+
+  el("verifyBtn").onclick = async function () {
+    var token = el("apiToken").value.trim();
+    var msg = el("tokenMsg");
+    if (!token) { msg.innerHTML = '<div class="note warn" style="margin-top:12px">ابتدا توکن را وارد کنید.</div>'; return; }
+    el("verifyBtn").disabled = true;
+    el("verifyBtn").innerHTML = 'در حال بررسی <span class="spinner"></span>';
+    msg.innerHTML = "";
+    try {
+      var d = await api("/api/verify", { token: token });
+      state.token = token;
+      var sel = el("accountSel");
+      sel.innerHTML = d.accounts.map(function (a) {
+        return '<option value="' + esc(a.id) + '">' + esc(a.name) + "</option>";
+      }).join("");
+      state.accountId = d.accounts[0].id;
+      el("accountWrap").classList.remove("hidden");
+      sel.onchange = function () { state.accountId = sel.value; };
+      msg.innerHTML = '<div class="note ok" style="margin-top:12px">✓ توکن معتبر است — ' +
+        d.accounts.length + ' اکانت پیدا شد. حالا نام‌ها را تأیید و دیپلوی را شروع کنید.</div>';
+      log("توکن تأیید شد. اکانت: " + d.accounts[0].name, "ok");
+    } catch (err) {
+      msg.innerHTML = '<div class="note warn" style="margin-top:12px">' + esc(err.message) + "</div>";
+      log("بررسی توکن ناموفق: " + err.message, "err");
+    } finally {
+      el("verifyBtn").disabled = false;
+      el("verifyBtn").textContent = "بررسی و ادامه";
+    }
+  };
+
+  /* ---------- دیپلوی ---------- */
+  el("deployBtn").onclick = async function () {
+    if (!state.token) { log("ابتدا توکن را در قدم ۱ تأیید کنید.", "err"); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    var wName = el("workerName").value.trim();
+    var dName = el("d1Name").value.trim();
+    if (!/^[a-z][a-z0-9-]{1,61}[a-z0-9]$/.test(wName)) { log("نام ورکر نامعتبر است.", "err"); return; }
+    if (!/^[a-zA-Z][a-zA-Z0-9_-]{1,63}$/.test(dName)) { log("نام D1 نامعتبر است.", "err"); return; }
+
+    el("deployBtn").disabled = true;
+    el("resultCard").classList.remove("on");
+    resetSteps();
+    STEP_IDS.slice(0, 5).forEach(function (s) { step(s, "run"); });
+
+    try {
+      log("در حال اجرای مراحل روی سرویس…");
+      var d = await api("/api/deploy", { token: state.token, accountId: state.accountId, workerName: wName, d1Name: dName });
+      STEP_IDS.slice(0, 5).forEach(function (s) { step(s, "done"); });
+      log("کد پنل: " + Math.round(d.size / 1024) + " کیلوبایت", "muted");
+      log("پایگاه داده: " + d.d1 + (d.d1Reused ? " (استفاده از موجود)" : " (جدید)"), "ok");
+      log("زیردامنه: " + d.sub + ".workers.dev" + (d.subCreated ? " (ساخته شد)" : ""), "ok");
+      log("ورکر آپلود شد: " + d.worker + " — باندینگ D1 + nodejs_compat", "ok");
+      if (!d.enabled) log("فعال‌سازی آدرس عمومی خودکار انجام نشد؛ معمولاً خودکار فعال است.", "warn");
+
+      state.worker = d.worker; state.d1 = d.d1; state.d1Id = d.d1Id; state.url = d.url; state.sub = d.sub;
+
+      step("health", "run");
+      log("در انتظار آماده شدن " + d.url + " …");
+      var live = null;
+      for (var i = 0; i < 20; i++) {
+        await sleep(4000);
+        var c = await api("/api/check", { token: state.token, url: d.url });
+        if (c.live) { live = c; break; }
+        log("تلاش " + (i + 1) + "/20 …", "muted");
+      }
+      if (!live) throw new Error("پنل پس از ۸۰ ثانیه پاسخ نداد. لحظاتی دیگر دوباره امتحان کنید.");
+      log("سلامت تأیید شد: HEX v" + live.version + " — " + live.status, "ok");
+      step("health", "done");
+
+      step("probe", "run");
+      var hasTable = false;
+      try {
+        var p = await api("/api/probe", { token: state.token, accountId: state.accountId, d1Id: d.d1Id });
+        hasTable = Boolean(p.hasHexKv);
+        log("کوئری تست روی D1 موفق بود" + (hasTable ? " — جدول hex_kv موجود است" : " — جدول‌ها با اولین ورود ساخته می‌شوند"), "ok");
+      } catch (e) { log("کوئری تست D1 ناموفق: " + e.message, "warn"); }
+      step("probe", "done");
+
+      el("panelUrl").value = d.url;
+      el("openSetup").href = d.url + "/panel/setup";
+      el("openPanel").href = d.url + "/panel/login";
+      el("rWorker").textContent = d.worker;
+      el("rUrl").textContent = d.url;
+      el("rD1").textContent = d.d1;
+      el("rD1Id").textContent = d.d1Id;
+      el("rHealth").textContent = "healthy · v" + live.version;
+      el("d1ProbeNote").className = hasTable ? "note ok" : "note";
+      el("d1ProbeNote").innerHTML = hasTable
+        ? "پایگاه داده پاسخ داد و جدول <code>hex_kv</code> آماده است."
+        : "پایگاه داده ساخته شد و باندینگ <code>D1</code> برقرار است؛ جدول <code>hex_kv</code> با اولین باز شدن صفحه Setup ساخته می‌شود.";
+      el("resultCard").classList.add("on");
+      el("resultCard").scrollIntoView({ behavior: "smooth", block: "center" });
+      log("پایان — آدرس پنل: " + d.url, "ok");
+    } catch (err) {
+      STEP_IDS.forEach(function (s) {
+        var li = document.querySelector('#steps li[data-step="' + s + '"]');
+        if (li && li.classList.contains("run")) step(s, "err");
+      });
+      log("خطا: " + (err && err.message ? err.message : err), "err");
+    } finally {
+      el("deployBtn").disabled = false;
+    }
+  };
+
+  el("copyUrl").onclick = function () {
+    var i = el("panelUrl"); i.select(); i.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(i.value).then(function () {
+      el("copyUrl").textContent = "کپی شد ✓";
+      setTimeout(function () { el("copyUrl").textContent = "کپی"; }, 1600);
+    });
+  };
+  el("delWorker").onclick = async function () {
+    if (!confirm("ورکر " + state.worker + " حذف شود؟")) return;
+    try {
+      await api("/api/delete", { token: state.token, accountId: state.accountId, kind: "worker", id: state.worker });
+      el("delMsg").textContent = "ورکر حذف شد.";
+      log("ورکر حذف شد: " + state.worker, "warn");
+    } catch (e) { el("delMsg").textContent = "خطا: " + e.message; }
+  };
+  el("delD1").onclick = async function () {
+    if (!confirm("پایگاه داده " + state.d1 + " و همه داده‌هایش حذف شود؟")) return;
+    try {
+      await api("/api/delete", { token: state.token, accountId: state.accountId, kind: "d1", id: state.d1Id });
+      el("delMsg").textContent = "پایگاه داده حذف شد.";
+      log("پایگاه داده حذف شد: " + state.d1, "warn");
+    } catch (e) { el("delMsg").textContent = "خطا: " + e.message; }
+  };
+
+  /* خودآزمایی: آیا این صفحه روی یک Worker اجرا می‌شود؟ */
+  (async function () {
+    try {
+      var r = await fetch("/api/ping", { cache: "no-store" });
+      if (r.ok) {
+        var j = await r.json();
+        if (j && j.ok && j.mode === "worker") {
+          log("حالت اجرا: Worker ✔ — کد پنل " + Math.round(j.size / 1024) + " کیلوبایت (" + j.panel + ")", "ok");
+          return;
+        }
+      }
+    } catch (e) { /* ادامه */ }
+    log("هشدار: بک‌اند در دسترس نیست — تماس مستقیم با API کلودفلر مسدود است.", "err");
+  })();
+
+  log("آماده. ابتدا توکن را وارد کنید.", "muted");
+})();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a51d60eb1cf50be3',t:'MTc5MzIyNjU1OQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
