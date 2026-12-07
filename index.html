@@ -204,7 +204,31 @@ footer{text-align:center;color:#87A07A;font-size:12px;margin-top:32px;line-heigh
 
   <!-- قدم ۱ -->
   <section class="card">
-    <h2><span class="num">1</span> توکن API کلودفلر</h2>
+    <h2><span class="num">1</span> آدرس سرویس دیپلوی (Worker)</h2>
+
+    <label for="apiBase">آدرس Workerِ دیپلویر</label>
+    <div class="row">
+      <input id="apiBase" class="grow" type="text" placeholder="https://hex-deployer.&lt;زیردامنه&gt;.workers.dev" dir="ltr" spellcheck="false" />
+      <button id="testApi" class="btn btn-icon" type="button" title="تست اتصال">🔌</button>
+    </div>
+    <div id="apiMsg"></div>
+
+    <details>
+      <summary>این آدرس را از کجا بیاورم؟</summary>
+      <div class="body">
+        <ol>
+          <li>فایل <code>hex-deployer.worker.js</code> را با <code>wrangler.toml</code> در یک مخزن گیت‌هاب بگذارید.</li>
+          <li>در داشبورد کلودفلر: <b>Workers &amp; Pages ← Create ← تب Workers ← Connect to Git</b>.</li>
+          <li>Build command را <b>خالی</b> بگذارید و Deploy command را <code>npx wrangler deploy</code>.</li>
+          <li>آدرس <code>https://hex-deployer.&lt;زیردامنه&gt;.workers.dev</code> را اینجا وارد کنید و 🔌 را بزنید.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <!-- قدم ۲ -->
+  <section class="card">
+    <h2><span class="num">2</span> توکن API کلودفلر</h2>
 
     <div class="tokenbox">
       <div class="lead">🔑 برای ساخت API روی این لینک کلیک کنید</div>
@@ -237,7 +261,7 @@ footer{text-align:center;color:#87A07A;font-size:12px;margin-top:32px;line-heigh
 
   <!-- قدم ۲ -->
   <section class="card">
-    <h2><span class="num">2</span> نام ورکر و پایگاه داده</h2>
+    <h2><span class="num">3</span> نام ورکر و پایگاه داده</h2>
 
     <div style="margin-bottom:14px">
       <label for="workerName">نام ورکر</label>
@@ -258,7 +282,7 @@ footer{text-align:center;color:#87A07A;font-size:12px;margin-top:32px;line-heigh
 
   <!-- قدم ۳ -->
   <section class="card">
-    <h2><span class="num">3</span> دیپلوی</h2>
+    <h2><span class="num">4</span> دیپلوی</h2>
 
     <div class="xplabel"><span>پیشرفت</span><span id="xpText">۰ از ۷</span></div>
     <div class="xpbar"><i id="xpFill"></i></div>
@@ -335,7 +359,7 @@ footer{text-align:center;color:#87A07A;font-size:12px;margin-top:32px;line-heigh
     "&accountId=*&zoneId=all&name=" + encodeURIComponent("Hex Deployer");
 
   var el = function (id) { return document.getElementById(id); };
-  var state = { token: "", accountId: "", sub: "", worker: "", d1: "", d1Id: "", url: "" };
+  var state = { base: "", token: "", accountId: "", sub: "", worker: "", d1: "", d1Id: "", url: "" };
   var STEP_IDS = ["code", "d1", "sub", "upload", "enable", "health", "probe"];
 
   /* ---------- نام‌های تصادفی ---------- */
@@ -389,14 +413,12 @@ footer{text-align:center;color:#87A07A;font-size:12px;margin-top:32px;line-heigh
   }
   function resetSteps() { doneCount = 0; STEP_IDS.forEach(function (s) { step(s, null); }); xp(); }
 
-  var CORS_HINT = "ارتباط با سرور برقرار نشد (Failed to fetch). " +
-    "اگر این صفحه روی یک Worker اجرا نمی‌شود (فایل محلی / هاست استاتیک)، مرورگر به‌دلیل محدودیت CORS " +
-    "نمی‌تواند با api.cloudflare.com تماس بگیرد. راه‌حل: فایل hex-deployer.worker.js را به‌صورت Worker دیپلوی کنید.";
+  var CORS_HINT = "ارتباط با Worker برقرار نشد. از درست بودن آدرس قدم ۱ و دیپلوی بودن Worker مطمئن شوید.";
 
   async function api(path, body) {
     var res;
     try {
-      res = await fetch(path, {
+      res = await fetch(state.base + path, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body || {}),
@@ -408,6 +430,47 @@ footer{text-align:center;color:#87A07A;font-size:12px;margin-top:32px;line-heigh
     try { data = await res.json(); } catch (e) { data = null; }
     if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || ("HTTP " + res.status));
     return data;
+  }
+
+  /* ---------- قدم ۱: آدرس سرویس ---------- */
+  var qs = new URLSearchParams(location.search);
+  var saved = "";
+  try { saved = localStorage.getItem("hexApiBase") || ""; } catch (e) {}
+  state.base = (qs.get("api") || saved || "").replace(/\/+$/, "");
+  el("apiBase").value = state.base;
+
+  function saveBase(v) {
+    state.base = String(v || "").trim().replace(/\/+$/, "");
+    try { localStorage.setItem("hexApiBase", state.base); } catch (e) {}
+  }
+  el("apiBase").onchange = function () { saveBase(el("apiBase").value); };
+
+  el("testApi").onclick = async function () {
+    saveBase(el("apiBase").value);
+    var box = el("apiMsg");
+    if (!state.base) { box.innerHTML = '<div class="note warn" style="margin-top:12px">آدرس را وارد کنید.</div>'; return; }
+    el("testApi").disabled = true;
+    box.innerHTML = "";
+    try {
+      var r = await fetch(state.base + "/api/ping", { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      var j = await r.json();
+      if (!j || !j.ok || j.mode !== "worker") throw new Error("پاسخ نامعتبر از سرویس");
+      box.innerHTML = '<div class="note ok" style="margin-top:12px">✓ اتصال برقرار است — ' +
+        esc(j.panel || "HEX") + ' · کد پنل ' + Math.round(j.size / 1024) + ' کیلوبایت</div>';
+      log("اتصال به سرویس برقرار شد: " + state.base, "ok");
+    } catch (e) {
+      box.innerHTML = '<div class="note warn" style="margin-top:12px">اتصال برقرار نشد: ' + esc(e.message) + "</div>";
+      log("تست اتصال ناموفق: " + e.message, "err");
+    } finally { el("testApi").disabled = false; }
+  };
+
+  function needBase() {
+    if (state.base) return true;
+    el("apiMsg").innerHTML = '<div class="note warn" style="margin-top:12px">' +
+      'ابتدا آدرس Worker را در قدم ۱ وارد کنید و دکمهٔ 🔌 را بزنید.</div>';
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return false;
   }
 
   /* ---------- مقداردهی ---------- */
@@ -434,6 +497,7 @@ footer{text-align:center;color:#87A07A;font-size:12px;margin-top:32px;line-heigh
   };
 
   el("verifyBtn").onclick = async function () {
+    if (!needBase()) return;
     var token = el("apiToken").value.trim();
     var msg = el("tokenMsg");
     if (!token) { msg.innerHTML = '<div class="note warn" style="margin-top:12px">ابتدا توکن را وارد کنید.</div>'; return; }
@@ -464,6 +528,7 @@ footer{text-align:center;color:#87A07A;font-size:12px;margin-top:32px;line-heigh
 
   /* ---------- دیپلوی ---------- */
   el("deployBtn").onclick = async function () {
+    if (!needBase()) return;
     if (!state.token) { log("ابتدا توکن را در قدم ۱ تأیید کنید.", "err"); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     var wName = el("workerName").value.trim();
     var dName = el("d1Name").value.trim();
@@ -559,22 +624,12 @@ footer{text-align:center;color:#87A07A;font-size:12px;margin-top:32px;line-heigh
     } catch (e) { el("delMsg").textContent = "خطا: " + e.message; }
   };
 
-  /* خودآزمایی: آیا این صفحه روی یک Worker اجرا می‌شود؟ */
-  (async function () {
-    try {
-      var r = await fetch("/api/ping", { cache: "no-store" });
-      if (r.ok) {
-        var j = await r.json();
-        if (j && j.ok && j.mode === "worker") {
-          log("حالت اجرا: Worker ✔ — کد پنل " + Math.round(j.size / 1024) + " کیلوبایت (" + j.panel + ")", "ok");
-          return;
-        }
-      }
-    } catch (e) { /* ادامه */ }
-    log("هشدار: بک‌اند در دسترس نیست — تماس مستقیم با API کلودفلر مسدود است.", "err");
-  })();
-
-  log("آماده. ابتدا توکن را وارد کنید.", "muted");
+  if (state.base) {
+    log("آدرس سرویس از حافظه خوانده شد: " + state.base + " — برای اطمینان دکمهٔ 🔌 را بزنید.", "muted");
+  } else {
+    log("ابتدا در قدم ۱ آدرس Worker را وارد کنید (راهنما داخل همان کادر است).", "warn");
+  }
+  log("آماده. سپس توکن را وارد کنید.", "muted");
 })();
 </script>
 </body>
