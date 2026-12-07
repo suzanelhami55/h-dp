@@ -1,0 +1,24 @@
+name: verify-build
+
+# هر بار که فایلی push می‌شود، سلامت مخزن بررسی می‌شود.
+# هیچ دیپلویی اینجا انجام نمی‌شود؛ دیپلوی را خود کلادفلر (Workers Builds) انجام می‌دهد.
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: بررسی سینتکس ورکر دیپلوی‌ر
+        run: node --check hex-deployer.worker.js
+      - name: بررسی سینتکس کد پنل
+        run: node --check panel.worker.js
+      - name: بررسی باندل‌شدن صفحه
+        run: node tools/verify.mjs

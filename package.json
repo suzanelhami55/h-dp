@@ -1,0 +1,17 @@
+{
+  "name": "hex-deployer",
+  "private": true,
+  "version": "5.3.0",
+  "description": "HEX Panel deployer — Cloudflare Workers via GitHub",
+  "type": "module",
+  "scripts": {
+    "verify": "node tools/verify.mjs",
+    "smoke": "node tools/smoke.mjs",
+    "stamp": "node tools/stamp.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "miniflare": "^3.20250718.3",
+    "wrangler": "^4"
+  }
+}

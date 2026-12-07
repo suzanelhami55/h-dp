@@ -1,0 +1,17 @@
+{
+  "name": "HEX Panel",
+  "version": "5.3.0",
+  "builtAt": "2026-12-07T12:37:16.101Z",
+  "panelBytes": 1186693,
+  "panelSha256_16": "9d5674f2e33facb9",
+  "embeddedBytes": 1236470,
+  "features": [
+    "mux=0",
+    "userProxyEgress",
+    "egressApi",
+    "qrInline",
+    "safeNode"
+  ],
+  "deployerBytes": 1276426,
+  "deployerSha256_16": "7456a8291a99a33b"
+}
