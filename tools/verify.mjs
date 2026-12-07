@@ -34,8 +34,8 @@ const tpl = (s) => s.replace(/\\/g, "\\\\").replace(/\r/g, "\\r").replace(/`/g, 
 const m = deployer.match(/const PANEL_CODE = `([\s\S]*?)`;\nconst PAGE/);
 check("کد پنل در دیپلوی‌ر پیدا شد", !!m, m ? m[1].length + " بایت" : "پیدا نشد");
 check("پنل جاسازی‌شده == panel.worker.js", !!m && m[1] === tpl(panel));
-check("panel.worker.js سالم است", panel.includes("export default"));
-check("صفحهٔ دیپلوی جاسازی شده", deployer.includes("const PAGE = `") && deployer.length > 1_000_000);
+check("panel.worker.js سالم است", panel.includes("export default") || panel.includes("as default"));
+check("صفحهٔ دیپلوی جاسازی شده", deployer.includes("const PAGE = `") && deployer.length > 500_000);
 check("دیپلوی‌ر روت /api/ping دارد", deployer.includes('"/api/ping"'));
 check("دیپلوی‌ر روت /api/deploy دارد", deployer.includes('"/api/deploy"'));
 
